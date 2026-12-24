@@ -1,0 +1,5 @@
+# Install vect from this checkout in editable mode.
+# Runtime dependencies are declared in pyproject.toml (currently none).
+numpy>=1.26
+hnswlib>=0.8.0
+-e .

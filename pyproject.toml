@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vectordb"
+version = "0.1.0"
+description = "A low-resource, CPU-only vector database"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "hnswlib>=0.8.0",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+vectordb = "vectordb.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

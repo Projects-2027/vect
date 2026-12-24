@@ -1,0 +1,24 @@
+[Unit]
+Description=VectorDB HTTP API
+After=network.target
+
+[Service]
+Type=simple
+User=vectordb
+Group=vectordb
+StateDirectory=vectordb
+StateDirectoryMode=0750
+WorkingDirectory=/var/lib/vectordb
+EnvironmentFile=-/etc/vectordb/environment
+ExecStart=/opt/vectordb/venv/bin/vectordb --config /etc/vectordb/config.toml serve
+Restart=on-failure
+RestartSec=3
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/vectordb
+
+[Install]
+WantedBy=multi-user.target

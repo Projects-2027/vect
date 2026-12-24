@@ -1,0 +1,37 @@
+[server]
+host = "127.0.0.1"
+port = 7412
+
+[storage]
+data_dir = "./data"
+snapshot_dir = "./snapshots"
+wal_autocheckpoint_frames = 1000
+
+[limits]
+max_request_bytes = 2097152
+max_snapshot_bytes = 536870912
+max_batch_size = 256
+max_dimension = 8192
+max_top_k = 1000
+max_ef = 256
+
+[hnsw]
+m = 16
+ef_construction = 100
+ef_search = 64
+
+[optimizer]
+interval_seconds = 60
+min_new = 5000
+max_dead_ratio = 0.2
+batch_size = 256
+
+[cache]
+cache_capacity = 0
+cache_ttl_seconds = 60
+
+[auth]
+bootstrap_token = ""
+
+[logging]
+log_level = "INFO"
